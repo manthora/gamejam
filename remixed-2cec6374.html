@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الخداع البصري - Game Jam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+            color: white;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* شريحة 1 - الغلاف */
+        #slide1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            flex-direction: column;
+        }
+
+        .main-title {
+            font-size: 5rem;
+            font-weight: bold;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.8);
+            margin-bottom: 2rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700; }
+            50% { text-shadow: 0 0 40px #ffed4e, 0 0 60px #ffed4e; }
+        }
+
+        .subtitle {
+            font-size: 2.5rem;
+            color: #ffd700;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .team-info {
+            margin-top: 3rem;
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        /* شريحة 2 - الفكرة */
+        #slide2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            flex-direction: column;
+            padding: 3rem;
+        }
+
+        .concept-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 900px;
+            border: 3px solid rgba(255,255,255,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .concept-text {
+            font-size: 1.8rem;
+            line-height: 2;
+            text-align: center;
+        }
+
+        /* شريحة 3 - الميكانيكا */
+        #slide3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        .mechanic-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.4);
+            animation: cardPop 0.6s ease-out backwards;
+        }
+
+        .mechanic-card:nth-child(1) { animation-delay: 0.1s; }
+        .mechanic-card:nth-child(2) { animation-delay: 0.2s; }
+        .mechanic-card:nth-child(3) { animation-delay: 0.3s; }
+        .mechanic-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        /* شريحة 4 - اللغز */
+        #slide4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            flex-direction: column;
+        }
+
+        .puzzle-container {
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .puzzle-title {
+            font-size: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .puzzle-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .puzzle-step {
+            background: rgba(0,0,0,0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            border-right: 5px solid #ffd700;
+            animation: slideFromRight 0.8s ease-out backwards;
+        }
+
+        .puzzle-step:nth-child(1) { animation-delay: 0.2s; }
+        .puzzle-step:nth-child(2) { animation-delay: 0.4s; }
+        .puzzle-step:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: #ffd700;
+            color: #000;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+
+        .step-text {
+            font-size: 1.6rem;
+        }
+
+        /* شريحة 5 - الخداع */
+        #slide5 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            flex-direction: column;
+        }
+
+        .deception-box {
+            background: rgba(0,0,0,0.4);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 1000px;
+            border: 3px solid #ff6b6b;
+        }
+
+        .deception-title {
+            font-size: 4rem;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+        }
+
+        .vs-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .vs-box {
+            flex: 1;
+            padding: 2rem;
+            margin: 0 1rem;
+            border-radius: 15px;
+        }
+
+        .fake {
+            background: rgba(255,107,107,0.3);
+            border: 3px solid #ff6b6b;
+        }
+
+        .real {
+            background: rgba(81,207,102,0.3);
+            border: 3px solid #51cf66;
+        }
+
+        .vs-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vs-text {
+            font-size: 1.5rem;
+        }
+
+        /* شريحة 6 - التقنيات */
+        #slide6 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .tech-container {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .tech-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            border: 3px solid rgba(255,255,255,0.4);
+            animation: pulse 2s infinite;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .tech-logo {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* شريحة 7 - شكراً */
+        #slide7 {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            flex-direction: column;
+        }
+
+        .thanks-container {
+            text-align: center;
+            animation: zoomIn 1s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .thanks-title {
+            font-size: 7rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .thanks-subtitle {
+            font-size: 3rem;
+        }
+
+        /* أزرار التنقل */
+        .nav-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid white;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.1);
+        }
+
+        /* مؤشر الشرائح */
+        .slide-indicator {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .indicator-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            transform: scale(1.5);
+        }
+
+        .emphasis {
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- شريحة 1: الغلاف -->
+        <div class="slide active" id="slide1">
+            <div class="title-container">
+                <h1 class="main-title">🎮 لعبة الخداع البصري</h1>
+                <p class="subtitle">The Deceptive Door Puzzle</p>
+                <p class="team-info">Game Jam 2024 | Godot Engine</p>
+            </div>
+        </div>
+
+        <!-- شريحة 2: الفكرة الرئيسية -->
+        <div class="slide" id="slide2">
+            <div class="concept-box">
+                <h2>💡 الفكرة الرئيسية</h2>
+                <p class="concept-text">
+                    لعبة ألغاز مبتكرة تعتمد على <span class="emphasis">الخداع البصري</span>!
+                    <br><br>
+                    تظن أن الطريق للأعلى... لكن الحل يكمن في الأسفل! 🤯
+                    <br><br>
+                    هدفنا: تحدي طريقة تفكير اللاعب وجعله يفكر <span class="emphasis">خارج الصندوق</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- شريحة 3: ميكانيكا اللعب -->
+        <div class="slide" id="slide3">
+            <div>
+                <h2 style="text-align: center; margin-bottom: 2rem;">🎯 ميكانيكا اللعب</h2>
+                <div class="mechanics-grid">
+                    <div class="mechanic-card">
+                        <div class="card-icon">🏃</div>
+                        <div class="card-title">الحركة والقفز</div>
+                        <p class="card-text">الأسهم للحركة | مسافة للقفز | تحكم سلس وسهل</p>
+                    </div>
+                    <div class="mechanic-card">
+                        <div class="card-icon">📦</div>
+                        <div class="card-title">المكعبات</div>
+                        <p class="card-text">سلم من المكعبات يصعد للأعلى بشكل تدريجي</p>
+                    </div>
+                    <div class="mechanic-card">
+                        <div class="card-icon">🔑</div>
+                        <div class="card-title">المفتاح</div>
+                        <p class="card-text">احصل على المفتاح من الأعلى... أو هكذا تظن!</p>
+                    </div>
+                    <div class="mechanic-card">
+                        <div class="card-icon">🚪</div>
+                        <div class="card-title">الباب الوهمي</div>
+                        <p class="card-text">باب في الأعلى... لكنه مجرد خدعة! 😏</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريحة 4: خطوات اللغز -->
+        <div class="slide" id="slide4">
+            <div class="puzzle-container">
+                <h2 class="puzzle-title">🧩 كيف يعمل اللغز؟</h2>
+                <div class="puzzle-steps">
+                    <div class="puzzle-step">
+                        <span class="step-number">1</span>
+                        <span class="step-text">اللاعب يرى مكعبات تصعد للأعلى + مفتاح في القمة</span>
+                    </div>
+                    <div class="puzzle-step">
+                        <span class="step-number">2</span>
+                        <span class="step-text">يتسلق المكعبات ويأخذ المفتاح ويجد باباً في الأعلى</span>
+                    </div>
+                    <div class="puzzle-step">
+                        <span class="step-number">3</span>
+                        <span class="step-text">يحاول فتح الباب... لكن لا شيء يحدث! 😱</span>
+                    </div>
+                    <div class="puzzle-step">
+                        <span class="step-number">4</span>
+                        <span class="step-text">الحل الحقيقي: المشي تحت المكعبات مباشرة حتى نهاية الشاشة!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريحة 5: الخداع البصري -->
+        <div class="slide" id="slide5">
+            <div class="deception-box">
+                <h2 class="deception-title">🎭 الخداع البصري</h2>
+                <div class="vs-container">
+                    <div class="vs-box fake">
+                        <h3 class="vs-title">❌ الخدعة</h3>
+                        <p class="vs-text">
+                            • المكعبات تجذب الانتباه<br>
+                            • المفتاح يوهم بأنه مهم<br>
+                            • الباب يبدو كالهدف<br>
+                            • الطريق الواضح خاطئ!
+                        </p>
+                    </div>
+                    <div style="font-size: 4rem;">⚔️</div>
+                    <div class="vs-box real">
+                        <h3 class="vs-title">✅ الحقيقة</h3>
+                        <p class="vs-text">
+                            • الطريق الحقيقي بسيط<br>
+                            • تحت المكعبات مباشرة<br>
+                            • لا حاجة للقفز!<br>
+                            • فكّر بطريقة مختلفة!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريحة 6: التقنيات -->
+        <div class="slide" id="slide6">
+            <div>
+                <h2 style="text-align: center; margin-bottom: 3rem;">⚙️ التقنيات المستخدمة</h2>
+                <div class="tech-container">
+                    <div class="tech-item">
+                        <div class="tech-logo">🎮</div>
+                        <div class="tech-name">Godot Engine</div>
+                        <p>محرك الألعاب</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">📝</div>
+                        <div class="tech-name">GDScript</div>
+                        <p>لغة البرمجة</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-logo">🎨</div>
+                        <div class="tech-name">Simple Design</div>
+                        <p>تصميم بسيط وفعال</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريحة 7: شكراً -->
+        <div class="slide" id="slide7">
+            <div class="thanks-container">
+                <h1 class="thanks-title">🙏 شكراً لكم</h1>
+                <p class="thanks-subtitle">Game Jam 2024</p>
+                <p class="thanks-subtitle" style="margin-top: 2rem;">✨ فكّر خارج الصندوق! ✨</p>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="previousSlide()">⏮ السابق</button>
+            <button class="nav-btn" onclick="nextSlide()">التالي ⏭</button>
+        </div>
+
+        <!-- مؤشر الشرائح -->
+        <div class="slide-indicator">
+            <div class="indicator-dot active" onclick="goToSlide(0)"></div>
+            <div class="indicator-dot" onclick="goToSlide(1)"></div>
+            <div class="indicator-dot" onclick="goToSlide(2)"></div>
+            <div class="indicator-dot" onclick="goToSlide(3)"></div>
+            <div class="indicator-dot" onclick="goToSlide(4)"></div>
+            <div class="indicator-dot" onclick="goToSlide(5)"></div>
+            <div class="indicator-dot" onclick="goToSlide(6)"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator-dot');
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // التنقل بالكيبورد
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') previousSlide();
+        });
+    </script>
+</body>
+</html>
