@@ -1,0 +1,253 @@
+[gd_scene load_steps=32 format=3 uid="uid://c4yrbrjkn86d0"]
+
+[ext_resource type="Texture2D" uid="uid://csk8f26mplaip" path="res://assets/backgrounds/background.png/لقيلبلببل.png" id="1_1qm0x"]
+[ext_resource type="Texture2D" uid="uid://lfpoowvwa5xo" path="res://assets/characters/player.png/Lucid_Origin_Create_a_very_simple_2D_stickman_sprite_sheetThe__0.png" id="2_57jjl"]
+[ext_resource type="Script" path="res://player.gd" id="2_v3tw1"]
+[ext_resource type="Texture2D" uid="uid://bqjy0jkrr47fs" path="res://assets/characters/player.png/Lucid_Origin_Create_a_simple_2D_stickman_sprite_sheetThe_stick_3.png" id="4_6jdbj"]
+[ext_resource type="Texture2D" uid="uid://bf8agct2qc80y" path="res://assets/characters/player.png/ChatGPT Image Nov 14, 2025, 07_07_26 PM(1).png" id="4_hdtk3"]
+[ext_resource type="Script" path="res://area_2d.gd" id="6_w61jl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qacc"]
+size = Vector2(92, 150.25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wewy6"]
+atlas = ExtResource("2_57jjl")
+region = Rect2(0, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xcok"]
+atlas = ExtResource("4_hdtk3")
+region = Rect2(0, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k47mc"]
+atlas = ExtResource("4_hdtk3")
+region = Rect2(256, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0i3w"]
+atlas = ExtResource("4_hdtk3")
+region = Rect2(512, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hviwl"]
+atlas = ExtResource("4_hdtk3")
+region = Rect2(768, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e13pq"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(0, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvkbn"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(240, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5hsw"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(480, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fwhv"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(720, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjty6"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(960, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aeoai"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(0, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rw6j"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(240, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2np2"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(480, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2k26m"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(720, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avjrf"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(960, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owlk5"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(0, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyb6t"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(240, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcme6"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(480, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6a1n6"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(720, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yraev"]
+atlas = ExtResource("4_6jdbj")
+region = Rect2(960, 800, 240, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1eiym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wewy6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xcok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k47mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0i3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hviwl")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e13pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvkbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5hsw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fwhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjty6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aeoai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rw6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2np2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2k26m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avjrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owlk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyb6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcme6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6a1n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yraev")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3gk3"]
+size = Vector2(58, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6bwp"]
+size = Vector2(50, 674.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_77hpm"]
+radius = 33.1361
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2"]
+position = Vector2(-12, -36)
+scale = Vector2(1.12695, 0.814453)
+texture = ExtResource("1_1qm0x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-508.25, 220)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-320, 221)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-43, 219)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-221, 162)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(87, 197)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(246, 224)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(427, 217)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(526, 220)
+shape = SubResource("RectangleShape2D_8qacc")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(146, -133)
+script = ExtResource("2_v3tw1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(-659, 194)
+scale = Vector2(0.296042, 0.2825)
+sprite_frames = SubResource("SpriteFrames_1eiym")
+animation = &"idle"
+frame_progress = 0.050192
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(-654, 197)
+shape = SubResource("RectangleShape2D_e3gk3")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-580, -101.75)
+shape = SubResource("RectangleShape2D_s6bwp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(592, -108)
+shape = SubResource("RectangleShape2D_s6bwp")
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("6_w61jl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(525, 104)
+shape = SubResource("CircleShape2D_77hpm")
